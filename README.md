@@ -1,23 +1,6 @@
-# Vite Template with TypeScript
+# Parallel Verses
 
-Vite + TypeScript starter
-
-## ⚡ Quick Cloning Command
-
-From [Community Notes - Getting Started | Vite](https://vite.dev/guide/#community-templates)
-
-```bash
-npx degit Made-of-Clay/vite-threejs-ts-template my-project
-cd my-project
-# my version of project init deviates this way
-pnpm i
-pnpm dev
-```
-
-## Tech Stack
-
-- TypeScript
-- Vite
+The purpose of this app is to compare selected chapter and verse(s) across all books of the Bible. Just 'cause.
 
 ## CLI Commands
 
