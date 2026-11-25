@@ -19,7 +19,7 @@ Canonical index for implementation. Read this file first, then the active chunk 
 | 5. UI render | done | [plan/05-ui-render.md](plan/05-ui-render.md) | 2, 3, 4 |
 | 6. State/persistence | done | [plan/06-state-persistence.md](plan/06-state-persistence.md) | 4, 5 |
 | 7. Styling polish & a11y | done | [plan/07-styling-a11y.md](plan/07-styling-a11y.md) | 4, 5, 6 |
-| 8. CI/README/Firebase | todo | [plan/08-ci-docs.md](plan/08-ci-docs.md) | 1, 5 |
+| 8. CI/README/Firebase | done | [plan/08-ci-docs.md](plan/08-ci-docs.md) | 1, 5 |
 
 ## Summary
 

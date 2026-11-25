@@ -1,47 +1,57 @@
 # Parallel Verses
 
-The purpose of this app is to compare selected chapter and verse(s) across all books of the Bible. Just 'cause.
+Compare a chapter/verse reference across all 66 books of the Protestant Bible using the American Standard Version (ASV).
 
-## CLI Commands
+## Features
 
-Installation
+- Search with a full book name, a common abbreviation, or no book at all: `John 3:16`, `Jn 3:16`, `1 Cor 13:4-8`, or `3:16`.
+- Ranges are normalized; reversed ranges are swapped and out-of-range end verses are clamped to the chapter's last verse.
+- All books render in canonical order. Books without the requested verse show a dashed **No verse** state.
+- Hide empty cards and reveal their names in a collapsible summary.
+- Share a `?ref=` link and toggle between light and dark themes.
+- The 5.3 MB ASV dataset is fetched, parsed, and indexed in a Web Worker so the UI stays responsive.
+
+## Local commands
+
+Installation:
 
 ```bash
 pnpm i
 ```
 
-Run dev mode
+Development server:
 
 ```bash
 pnpm dev
 ```
 
-Build
+Production build to `dist/`:
 
 ```bash
 pnpm build
 ```
 
-Run build
+Preview the production build:
 
 ```bash
 pnpm preview
 ```
 
-## CICD Setup
+Lint and format checks:
 
-Ensure your GitHub repo exists before starting.
+```bash
+pnpm lint
+pnpm fmt:check
+```
 
-### Firebase
+Use `pnpm fmt` to apply formatting and `pnpm lint:fix` for auto-fixable lint issues. There is no test suite by design.
 
-Firebase is my current static hosting provider.
+## Data
 
-- Create a site under the playground project.
-- run `firebase-tools init hosting:github` and follow the prompts
-  - might run `npm config get prefix` to find the bin if PATH isn't configured correctly
-- Ensure firebase.json `hosting.site` is entered correctly
+`public/asv.json` contains 31,103 verses across 66 books. Each record is `{ "field": [id, bookNum, chapter, verse, text] }`, where `id = bookNum * 1000000 + chapter * 1000 + verse`. The worker builds a `book -> chapter -> verse -> text` index from it at startup.
 
-### GitHub Actions
+## Deployment
 
-- Ensure project builds without error/lint (this breaks/stops builds).
-- Push files to remote and what actions for a successful build/deployment.
+The app is a static Vite build with no TypeScript or runtime dependencies. Firebase Hosting serves `dist/` with an SPA rewrite to `/index.html`.
+
+Before deploying, replace the `tjsj-REPLACE-ME` site placeholder in `firebase.json` and the matching `target` in `.github/workflows/deploy.yml`. The GitHub Action installs dependencies with pnpm, runs lint/format checks, builds with Vite, and deploys via `FirebaseExtended/action-hosting-deploy`. Keep the `FIREBASE_SERVICE_ACCOUNT_PLAYGROUND_47769` secret and `projectId` in sync with your Firebase project.

@@ -1,6 +1,6 @@
 # 08 - CI, README, Firebase Placeholders
 
-**Status**: todo  
+**Status**: done  
 **Depends on**: [01-scaffold](01-scaffold.md), [05-ui-render](05-ui-render.md)  
 **Read first**: [`PLAN.md`](../PLAN.md), Styling/build/CI section
 

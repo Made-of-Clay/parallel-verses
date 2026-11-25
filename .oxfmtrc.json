@@ -1,7 +1,7 @@
 {
   "useTabs": false,
   "tabWidth": 4,
-  "ignorePatterns": ["**/public/**"],
+  "ignorePatterns": ["**/public/**", "dist/**", "node_modules/**"],
   "overrides": [
     {
       "files": ["*.html", "*.json"],
