@@ -15,7 +15,7 @@ Canonical index for implementation. Read this file first, then the active chunk 
 | 1. Cleanup & scaffold | done | [plan/01-scaffold.md](plan/01-scaffold.md) | - |
 | 2. Book metadata & parser | done | [plan/02-data-parser.md](plan/02-data-parser.md) | 1 |
 | 3. Worker & data index | done | [plan/03-worker.md](plan/03-worker.md) | 1, 2 |
-| 4. Web components | todo | [plan/04-components.md](plan/04-components.md) | 1 |
+| 4. Web components | done | [plan/04-components.md](plan/04-components.md) | 1 |
 | 5. UI render | todo | [plan/05-ui-render.md](plan/05-ui-render.md) | 2, 3, 4 |
 | 6. State/persistence | todo | [plan/06-state-persistence.md](plan/06-state-persistence.md) | 4, 5 |
 | 7. Styling polish & a11y | todo | [plan/07-styling-a11y.md](plan/07-styling-a11y.md) | 4, 5, 6 |

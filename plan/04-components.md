@@ -1,6 +1,6 @@
 # 04 - Web Components
 
-**Status**: todo  
+**Status**: done  
 **Depends on**: [01-scaffold](01-scaffold.md)  
 **Read first**: [`PLAN.md`](../PLAN.md), shared Web component contracts
 
