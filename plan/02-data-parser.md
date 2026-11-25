@@ -1,6 +1,6 @@
 # 02 - Book Metadata & Parser
 
-**Status**: todo  
+**Status**: done  
 **Depends on**: [01-scaffold](01-scaffold.md)  
 **Read first**: [`PLAN.md`](../PLAN.md), shared Search/validation contract
 
