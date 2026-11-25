@@ -1,6 +1,6 @@
 # 03 - Worker & Data Index
 
-**Status**: todo  
+**Status**: done  
 **Depends on**: [01-scaffold](01-scaffold.md), [02-data-parser](02-data-parser.md)  
 **Read first**: [`PLAN.md`](../PLAN.md), shared Data model + Worker contract
 
