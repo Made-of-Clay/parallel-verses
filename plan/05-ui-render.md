@@ -1,6 +1,6 @@
 # 05 - UI Render
 
-**Status**: todo  
+**Status**: done  
 **Depends on**: [02-data-parser](02-data-parser.md), [03-worker](03-worker.md), [04-components](04-components.md)  
 **Read first**: [`PLAN.md`](../PLAN.md), UI/state + component contracts
 

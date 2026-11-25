@@ -12,6 +12,10 @@ export class AppCard extends HTMLElement {
                     border-radius: var(--pico-border-radius, 0.25rem);
                 }
 
+                :host([hidden]) {
+                    display: none;
+                }
+
                 :host(:focus-visible) {
                     outline: 2px solid var(--pico-primary, #006bb8);
                     outline-offset: 2px;
@@ -40,10 +44,6 @@ export class AppCard extends HTMLElement {
                     border-radius: inherit;
                     color: var(--pico-muted-color, #666);
                     text-align: center;
-                }
-
-                :host([empty]) [part='body'] {
-                    display: none;
                 }
 
                 :host([empty]) [part='card'] {
@@ -92,7 +92,7 @@ export class AppCard extends HTMLElement {
     }
 
     #syncEmpty() {
-        if (!this.#slot) {
+        if (!this.#slot || this.dataset.empty === 'manual') {
             return;
         }
 

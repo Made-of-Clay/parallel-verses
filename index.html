@@ -67,7 +67,18 @@
       </form>
 
       <p id="status" role="status">Loading Bible data…</p>
-      <section id="results" aria-label="Parallel verses"></section>
+
+      <section id="results" aria-label="Parallel verses">
+        <p id="summary" role="status" hidden></p>
+        <div id="result-controls" hidden>
+          <label for="hide-empty">Hide empty cards</label>
+          <details id="hidden-details" hidden>
+            <summary></summary>
+            <span></span>
+          </details>
+        </div>
+        <div id="grid"></div>
+      </section>
     </main>
 
     <app-toast id="toast"></app-toast>
