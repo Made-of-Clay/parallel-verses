@@ -12,7 +12,7 @@ Canonical index for implementation. Read this file first, then the active chunk 
 
 | Chunk | Status | File | Depends on |
 |---|---|---|---|
-| 1. Cleanup & scaffold | todo | [plan/01-scaffold.md](plan/01-scaffold.md) | - |
+| 1. Cleanup & scaffold | done | [plan/01-scaffold.md](plan/01-scaffold.md) | - |
 | 2. Book metadata & parser | todo | [plan/02-data-parser.md](plan/02-data-parser.md) | 1 |
 | 3. Worker & data index | todo | [plan/03-worker.md](plan/03-worker.md) | 1, 2 |
 | 4. Web components | todo | [plan/04-components.md](plan/04-components.md) | 1 |

@@ -1,6 +1,6 @@
 # 01 - Cleanup & Scaffold
 
-**Status**: todo  
+**Status**: done  
 **Depends on**: -  
 **Read first**: [`PLAN.md`](../PLAN.md)
 

@@ -1,0 +1,30 @@
+:root {
+    --app-alert-color: var(--pico-del-color, #b3261e);
+    --app-toast-color: var(--pico-ins-color, #2e7d32);
+}
+
+body {
+    margin: 0;
+}
+
+header,
+main {
+    padding-inline: 1rem;
+}
+
+.search-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.search-controls input {
+    flex: 1 1 16rem;
+}
+
+#results {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}

@@ -1,23 +1,20 @@
 {
-  "name": "threejs-starter-vite",
+  "name": "parallel-verses",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "vite build",
     "preview": "vite preview",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
-  },
-  "dependencies": {
+    "fmt": "oxfmt index.html vite.config.js src",
+    "fmt:check": "oxfmt --check index.html vite.config.js src"
   },
   "devDependencies": {
     "oxfmt": "^0.62.0",
     "oxlint": "^1.72.0",
-    "typescript": "^7.0.2",
     "vite": "^8.1.2"
   }
 }
