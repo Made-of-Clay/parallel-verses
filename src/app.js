@@ -1,10 +1,16 @@
 import './components/index.js';
 import { parseReference } from './search.js';
 
+const LAST_REF_KEY = 'parallel-verses:last-ref';
+const THEME_KEY = 'parallel-verses:theme';
+
 const form = document.querySelector('#search-form');
 const input = document.querySelector('#reference');
 const searchButton = form?.querySelector('button[type="submit"]');
+const shareButton = document.querySelector('#share');
+const themeButton = document.querySelector('#theme-toggle');
 const searchAlert = document.querySelector('#search-alert');
+const toast = document.querySelector('#toast');
 const status = document.querySelector('#status');
 const summary = document.querySelector('#summary');
 const resultControls = document.querySelector('#result-controls');
@@ -15,6 +21,27 @@ const grid = document.querySelector('#grid');
 let workerReady = false;
 let latestRequestId = 0;
 let renderedCards = [];
+let currentRef = '';
+let pendingAutoRef = '';
+let autoRunDone = false;
+
+/** Read a localStorage value, ignoring privacy-mode failures. */
+function readStorage(key) {
+    try {
+        return window.localStorage.getItem(key);
+    } catch {
+        return null;
+    }
+}
+
+/** Write a localStorage value, ignoring storage failures. */
+function writeStorage(key, value) {
+    try {
+        window.localStorage.setItem(key, value);
+    } catch {
+        // Persistence is optional.
+    }
+}
 
 /** Show a persistent validation or load error next to the search controls. */
 function showAlert(message) {
@@ -32,6 +59,15 @@ function clearAlert() {
     }
     searchAlert.hide();
     searchAlert.textContent = '';
+}
+
+/** Show a transient success confirmation. */
+function showToast(message) {
+    if (!toast) {
+        return;
+    }
+    toast.textContent = message;
+    toast.show();
 }
 
 /** Show a transient status line and clear the result area. */
@@ -59,6 +95,42 @@ function clearStatus() {
     if (status) {
         status.hidden = true;
     }
+}
+
+/** Resolve the stored theme or the system preference. */
+function getInitialTheme() {
+    const stored = readStorage(THEME_KEY);
+    if (stored === 'dark' || stored === 'light') {
+        return stored;
+    }
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+/** Apply a theme and update the toggle's accessible name. */
+function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    if (!themeButton) {
+        return;
+    }
+
+    const next = theme === 'dark' ? 'light' : 'dark';
+    const label = `Switch to ${next} theme`;
+    themeButton.textContent = theme === 'dark' ? '☀' : '☾';
+    themeButton.setAttribute('aria-label', label);
+    themeButton.title = label;
+}
+
+/** Toggle between light and dark themes and persist the choice. */
+function toggleTheme() {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+    writeStorage(THEME_KEY, theme);
+}
+
+/** Prefill and later auto-run ?ref= when present, otherwise the last search. */
+function getInitialRef() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('ref') || readStorage(LAST_REF_KEY) || '';
 }
 
 /** Create the single result summary line. */
@@ -175,6 +247,31 @@ function renderResult(result) {
     applyHideEmpty();
 }
 
+/** Parse and submit a reference to the worker, guarding against invalid input. */
+function submitReference(raw) {
+    const parsed = parseReference(raw);
+    if (!parsed.ok) {
+        clearStatus();
+        showAlert(parsed.error);
+        return false;
+    }
+
+    if (!workerReady) {
+        showAlert('Bible data is still loading. Please wait.');
+        return false;
+    }
+
+    clearAlert();
+    showStatus('Searching…');
+    latestRequestId += 1;
+    worker.postMessage({
+        type: 'search',
+        query: parsed.query,
+        requestId: latestRequestId,
+    });
+    return true;
+}
+
 /** Handle startup and search messages from the worker. */
 function handleWorkerMessage(event) {
     const data = event.data;
@@ -188,6 +285,10 @@ function handleWorkerMessage(event) {
             searchButton.disabled = false;
         }
         showStatus('Bible data ready. Enter a reference to search.');
+        if (pendingAutoRef && !autoRunDone) {
+            autoRunDone = true;
+            submitReference(pendingAutoRef);
+        }
         return;
     }
 
@@ -202,6 +303,8 @@ function handleWorkerMessage(event) {
     }
 
     if (data.type === 'result') {
+        currentRef = data.display;
+        writeStorage(LAST_REF_KEY, currentRef);
         renderResult(data);
     }
 }
@@ -213,43 +316,61 @@ function handleWorkerError(event) {
     showStatus(message);
 }
 
-/** Parse and submit the current input to the worker. */
+/** Search the input value on Enter or Search button. */
 function handleSubmit(event) {
     event.preventDefault();
-    const raw = input?.value ?? '';
-    const parsed = parseReference(raw);
-
-    if (!parsed.ok) {
-        clearStatus();
-        showAlert(parsed.error);
-        return;
-    }
-
-    if (!workerReady) {
-        showAlert('Bible data is still loading. Please wait.');
-        return;
-    }
-
-    clearAlert();
-    showStatus('Searching…');
-    latestRequestId += 1;
-    worker.postMessage({
-        type: 'search',
-        query: parsed.query,
-        requestId: latestRequestId,
-    });
+    submitReference(input?.value ?? '');
 }
 
-/** Wire the form, filter, and worker once the page is ready. */
+/** Share the current reference, updating ?ref= only on click. */
+async function handleShare() {
+    if (!currentRef) {
+        showAlert('Search for a verse before sharing.');
+        return;
+    }
+
+    const url = new URL(window.location.href);
+    url.searchParams.set('ref', currentRef);
+    const link = url.toString();
+    window.history.replaceState(null, '', link);
+
+    try {
+        if (typeof navigator.share === 'function') {
+            await navigator.share({ title: document.title, text: currentRef, url: link });
+            showToast('Link shared.');
+            return;
+        }
+
+        if (!navigator.clipboard?.writeText) {
+            throw new Error('Clipboard is not available.');
+        }
+        await navigator.clipboard.writeText(link);
+        showToast('Link copied to clipboard.');
+    } catch (error) {
+        if (error && error.name === 'AbortError') {
+            return;
+        }
+        showAlert('Could not share the link. Copy it from the address bar.');
+    }
+}
+
+/** Wire the form, controls, persistence, and worker once the page is ready. */
 function bootstrap() {
     document.documentElement.dataset.appReady = 'true';
+    applyTheme(getInitialTheme());
+
+    pendingAutoRef = getInitialRef();
+    if (input && pendingAutoRef) {
+        input.value = pendingAutoRef;
+    }
     if (searchButton) {
         searchButton.disabled = true;
     }
-    if (hideEmpty) {
-        hideEmpty.addEventListener('change', applyHideEmpty);
-    }
+
     form?.addEventListener('submit', handleSubmit);
+    hideEmpty?.addEventListener('change', applyHideEmpty);
+    themeButton?.addEventListener('click', toggleTheme);
+    shareButton?.addEventListener('click', handleShare);
     input?.focus();
 
     worker.onmessage = handleWorkerMessage;

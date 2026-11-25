@@ -1,6 +1,6 @@
 # 06 - State, URL, Persistence, Theme
 
-**Status**: todo  
+**Status**: done  
 **Depends on**: [04-components](04-components.md), [05-ui-render](05-ui-render.md)  
 **Read first**: [`PLAN.md`](../PLAN.md), UI/state contracts
 
