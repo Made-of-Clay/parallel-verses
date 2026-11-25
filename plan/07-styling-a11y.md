@@ -1,6 +1,6 @@
 # 07 - Styling Polish & Accessibility
 
-**Status**: todo  
+**Status**: done  
 **Depends on**: [04-components](04-components.md), [05-ui-render](05-ui-render.md), [06-state-persistence.md](06-state-persistence.md)  
 **Read first**: [`PLAN.md`](../PLAN.md), Styling/build + Accessibility checklist
 

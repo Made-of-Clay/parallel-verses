@@ -12,6 +12,24 @@ main {
     padding-inline: 1rem;
 }
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+#search-form {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--pico-muted-border-color, #ccc);
+    background: var(--pico-background-color, #fff);
+}
+
 .search-controls {
     display: flex;
     flex-wrap: wrap;
@@ -21,10 +39,42 @@ main {
 
 .search-controls input {
     flex: 1 1 16rem;
+    min-width: 0;
 }
 
-#results {
+#share {
+    display: inline-grid;
+    place-items: center;
+    padding-inline: 0.75rem;
+}
+
+#status {
+    color: var(--pico-muted-color, #666);
+}
+
+#summary {
+    font-size: 1.05rem;
+}
+
+#result-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-block: 0.75rem;
+}
+
+#hidden-details {
+    color: var(--pico-muted-color, #666);
+}
+
+#grid {
     display: grid;
     gap: 1rem;
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    align-items: stretch;
+}
+
+:where(input, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--pico-primary, #0172ad);
+    outline-offset: 2px;
 }
