@@ -1,5 +1,5 @@
 /**
- * Loads and indexes asv.json off the main thread.
+ * Loads and indexes BSB.compact.json off the main thread.
  *
  * Protocol:
  *   main -> worker: { type: 'search', query, requestId }
@@ -26,7 +26,7 @@ let ready = false;
 /** Fetch, validate, and index the verse dataset. */
 async function loadIndex() {
     try {
-        const response = await fetch('/asv.json');
+        const response = await fetch('/BSB.compact.json');
         if (!response.ok) {
             throw new Error(`Could not load Bible data (HTTP ${response.status}).`);
         }
@@ -43,24 +43,16 @@ async function loadIndex() {
 
 /** Build book -> chapter -> verse -> text lookup tables from the dataset. */
 function buildIndex(data) {
-    if (!data || !Array.isArray(data.resultset)) {
+    if (!data || typeof data.translation !== 'string' || !Array.isArray(data.books)) {
         throw new Error('Unexpected Bible data format.');
     }
 
-    for (const entry of data.resultset) {
-        const field = entry?.field;
-        if (!Array.isArray(field) || field.length < 5) {
-            throw new Error('Unexpected verse record in Bible data.');
-        }
-
-        const [, bookNumber, chapter, verse, text] = field;
-        if (
-            !Number.isInteger(bookNumber) ||
-            !Number.isInteger(chapter) ||
-            !Number.isInteger(verse) ||
-            typeof text !== 'string'
-        ) {
-            throw new Error('Unexpected verse record in Bible data.');
+    // BSB books are already in canonical order, so their position supplies the
+    // book number used by BOOKS and by reference parsing.
+    for (const [bookPosition, book] of data.books.entries()) {
+        const bookNumber = bookPosition + 1;
+        if (!book || !Array.isArray(book.chapters)) {
+            throw new Error('Unexpected book record in Bible data.');
         }
 
         if (!index.has(bookNumber)) {
@@ -72,12 +64,35 @@ function buildIndex(data) {
 
         const chapters = index.get(bookNumber);
         const limits = verseMax.get(bookNumber);
-        if (!chapters.has(chapter)) {
-            chapters.set(chapter, new Map());
-        }
 
-        chapters.get(chapter).set(verse, text);
-        limits.set(chapter, Math.max(limits.get(chapter) ?? 0, verse));
+        for (const chapter of book.chapters) {
+            const chapterNumber = chapter?.chapter;
+            const verses = chapter?.verses;
+            if (!Number.isInteger(chapterNumber) || !Array.isArray(verses)) {
+                throw new Error('Unexpected chapter record in Bible data.');
+            }
+            if (!chapters.has(chapterNumber)) {
+                chapters.set(chapterNumber, new Map());
+            }
+
+            const chapterVerses = chapters.get(chapterNumber);
+            let lastVerse = 0;
+            for (const verse of verses) {
+                if (
+                    !Array.isArray(verse) ||
+                    verse.length !== 2 ||
+                    !Number.isInteger(verse[0]) ||
+                    typeof verse[1] !== 'string'
+                ) {
+                    throw new Error('Unexpected verse record in Bible data.');
+                }
+
+                const [verseNumber, text] = verse;
+                chapterVerses.set(verseNumber, text);
+                lastVerse = Math.max(lastVerse, verseNumber);
+            }
+            limits.set(chapterNumber, lastVerse);
+        }
     }
 }
 

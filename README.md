@@ -1,6 +1,6 @@
 # Parallel Verses
 
-Compare a chapter/verse reference across all 66 books of the Protestant Bible using the American Standard Version (ASV).
+Compare a chapter/verse reference across all 66 books of the Protestant Bible using the Berean Standard Bible (BSB).
 
 ## Features
 
@@ -9,7 +9,7 @@ Compare a chapter/verse reference across all 66 books of the Protestant Bible us
 - All books render in canonical order. Books without the requested verse show a dashed **No verse** state.
 - Hide empty cards and reveal their names in a collapsible summary.
 - Share a `?ref=` link and toggle between light and dark themes.
-- The 5.3 MB ASV dataset is fetched, parsed, and indexed in a Web Worker so the UI stays responsive.
+- The 4.1 MB BSB dataset is fetched, parsed, and indexed in a Web Worker so the UI stays responsive.
 
 ## Local commands
 
@@ -50,7 +50,7 @@ UI inspection (dev-only aid, not tests): with `pnpm dev` running, `pnpm inspect`
 
 ## Data
 
-`public/asv.json` contains 31,103 verses across 66 books. Each record is `{ "field": [id, bookNum, chapter, verse, text] }`, where `id = bookNum * 1000000 + chapter * 1000 + verse`. The worker builds a `book -> chapter -> verse -> text` index from it at startup.
+`public/BSB.compact.json` contains 31,102 verses across 66 books as `{ translation, books: [{ name, chapters: [{ chapter, verses: [[verse, text]] }] }] }`. The worker builds a `book -> chapter -> verse -> text` index from it at startup. It is generated from `public/BSB.min.json` with `python3 scripts/convert_bsb.py`.
 
 ## Deployment
 
