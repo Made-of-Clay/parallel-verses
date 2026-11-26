@@ -38,7 +38,7 @@ Static, no-TypeScript web app that compares a selected chapter/verse reference a
 | Components | Browser-standard custom elements + shadow DOM; no Lit/libs/build step for components; Vite still used for app build/dev |
 | Styling | Pico classless, pinned to `Made-of-Clay/pico@main`; default accent colors; manual light/dark toggle honoring `prefers-color-scheme` |
 | Feedback | Errors/validation use static `app-alert` next to search; `app-toast` is success/confirmation only; no transient error toasts |
-| Tests | None; remove any existing test tooling/scripts |
+| Tests | No automated test suite. Playwright is a dev-only aid for agent UI inspection, not a test framework; never author test files, test runners, or assertions. |
 
 ## Target layout
 
@@ -58,7 +58,7 @@ public/
   asv.json
   favicon.svg
 vite.config.js            # minimal JS build config, output dist
-package.json              # vite + oxlint + oxfmt only
+package.json              # vite + oxlint + oxfmt + playwright (dev-only UI inspection)
 ```
 
 > Exact file split is implementation detail; keep modules small and self-documenting. Prefer function declarations except callbacks / single-line immediate-return expressions.
@@ -105,7 +105,7 @@ All components are browser-standard custom elements using shadow DOM. No Lit, no
 
 - Pico classless from `Made-of-Clay/pico`, pinned to `main`. Preferred include: jsDelivr GitHub CDN branch-pinned classless CSS (confirm exact path before implementation).
 - Keep custom CSS minimal; components expose `:host` vars/`::part` hooks.
-- Vite kept for minimal build to `dist`; no TS. Scripts target: `dev`, `build`, `preview`, `lint`, `fmt`/`fmt:check`.
+- Vite kept for minimal build to `dist`; no TS. Scripts target: `dev`, `build`, `preview`, `lint`, `fmt`/`fmt:check`, `inspect` (agent UI inspection).
 - GitHub Action: install pnpm/node, install deps, lint/format check as desired, `pnpm run build`, deploy `dist` via Firebase action. `firebase.json` public remains `dist`; Firebase `site`/deploy target remain `tjsj-REPLACE-ME`.
 
 ## Accessibility checklist
@@ -120,7 +120,8 @@ All components are browser-standard custom elements using shadow DOM. No Lit, no
 ## Open implementation notes
 
 - Confirm exact `pico.classless.min.css` path in `Made-of-Clay/pico@main` before wiring CDN.
-- Book abbreviation table should be explicit and smoke-checked manually (no test framework).
+- Book abbreviation table should be explicit and smoke-checked manually or via agent-driven UI inspection (no test framework).
 - `asv.json` is 5.3 MB; worker should emit ready state and avoid blocking UI; transfer minimal result payloads.
 - Clipboard/share failures show static `app-alert` with error text; success uses `app-toast`.
 - Web components must be styled for shadow DOM; do not rely on classless Pico selectors penetrating internals.
+- Playwright exists solely so the agent can inspect the rendered page (DOM, computed styles, console, screenshot) via `pnpm inspect`. It is not a test suite; do not add test files or assertions.

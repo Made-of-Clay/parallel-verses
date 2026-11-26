@@ -46,6 +46,8 @@ pnpm fmt:check
 
 Use `pnpm fmt` to apply formatting and `pnpm lint:fix` for auto-fixable lint issues. There is no test suite by design.
 
+UI inspection (dev-only aid, not tests): with `pnpm dev` running, `pnpm inspect` prints the rendered DOM state, computed styles, and console output, and writes a screenshot to the system temp directory. Pass a URL and optional reference, e.g. `pnpm inspect http://localhost:5173/ "3:16"`. Playwright is included only to let the agent inspect the UI; do not add test files or assertions.
+
 ## Data
 
 `public/asv.json` contains 31,103 verses across 66 books. Each record is `{ "field": [id, bookNum, chapter, verse, text] }`, where `id = bookNum * 1000000 + chapter * 1000 + verse`. The worker builds a `book -> chapter -> verse -> text` index from it at startup.

@@ -10,11 +10,13 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt index.html vite.config.js src",
-    "fmt:check": "oxfmt --check index.html vite.config.js src"
+    "fmt:check": "oxfmt --check index.html vite.config.js src",
+    "inspect": "node scripts/inspect-ui.mjs"
   },
   "devDependencies": {
     "oxfmt": "^0.62.0",
     "oxlint": "^1.72.0",
+    "playwright": "^1.65.1",
     "vite": "^8.1.2"
   }
 }
