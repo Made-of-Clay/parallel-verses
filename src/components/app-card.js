@@ -82,12 +82,12 @@ export class AppCard extends HTMLElement {
 
         this.#slot = root.querySelector('slot');
         this.#slot.addEventListener('slotchange', () => this.#syncEmpty());
-        if (!this.hasAttribute('tabindex')) {
-            this.tabIndex = 0;
-        }
     }
 
     connectedCallback() {
+        if (!this.hasAttribute('tabindex')) {
+            this.tabIndex = 0;
+        }
         queueMicrotask(() => this.#syncEmpty());
     }
 

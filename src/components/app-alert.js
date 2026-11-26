@@ -43,12 +43,14 @@ export class AppAlert extends HTMLElement {
                 <span part="message"><slot></slot></span>
             </div>
         `;
-        this.hidden = true;
     }
 
     connectedCallback() {
         if (!this.hasAttribute('role')) {
             this.setAttribute('role', 'alert');
+        }
+        if (!this.hasAttribute('hidden')) {
+            this.hidden = true;
         }
     }
 

@@ -49,7 +49,6 @@ export class AppToast extends HTMLElement {
                 <span part="message"><slot></slot></span>
             </div>
         `;
-        this.hidden = true;
     }
 
     connectedCallback() {
@@ -58,6 +57,9 @@ export class AppToast extends HTMLElement {
         }
         if (!this.hasAttribute('aria-live')) {
             this.setAttribute('aria-live', 'polite');
+        }
+        if (!this.hasAttribute('hidden')) {
+            this.hidden = true;
         }
     }
 
