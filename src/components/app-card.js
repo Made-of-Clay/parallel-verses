@@ -1,11 +1,11 @@
 /** Focusable result card with a dashed empty state when no content is slotted. */
 export class AppCard extends HTMLElement {
-    #slot = null;
+  #slot = null;
 
-    constructor() {
-        super();
-        const root = this.attachShadow({ mode: 'open' });
-        root.innerHTML = `
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: 'open' });
+    root.innerHTML = `
             <style>
                 :host {
                     display: block;
@@ -26,6 +26,7 @@ export class AppCard extends HTMLElement {
                     padding: 1rem;
                     border: 1px solid var(--pico-border-color, #ccc);
                     border-radius: inherit;
+                    box-sizing: border-box;
                     background: var(
                         --pico-card-background-color,
                         var(--pico-background-color, #fff)
@@ -80,29 +81,29 @@ export class AppCard extends HTMLElement {
             </div>
         `;
 
-        this.#slot = root.querySelector('slot');
-        this.#slot.addEventListener('slotchange', () => this.#syncEmpty());
+    this.#slot = root.querySelector('slot');
+    this.#slot.addEventListener('slotchange', () => this.#syncEmpty());
+  }
+
+  connectedCallback() {
+    if (!this.hasAttribute('tabindex')) {
+      this.tabIndex = 0;
+    }
+    queueMicrotask(() => this.#syncEmpty());
+  }
+
+  #syncEmpty() {
+    if (!this.#slot || this.dataset.empty === 'manual') {
+      return;
     }
 
-    connectedCallback() {
-        if (!this.hasAttribute('tabindex')) {
-            this.tabIndex = 0;
-        }
-        queueMicrotask(() => this.#syncEmpty());
-    }
-
-    #syncEmpty() {
-        if (!this.#slot || this.dataset.empty === 'manual') {
-            return;
-        }
-
-        const hasContent = this.#slot.assignedNodes().some((node) => {
-            return node.nodeType !== Node.TEXT_NODE || node.textContent.trim().length > 0;
-        });
-        this.toggleAttribute('empty', !hasContent);
-    }
+    const hasContent = this.#slot.assignedNodes().some((node) => {
+      return node.nodeType !== Node.TEXT_NODE || node.textContent.trim().length > 0;
+    });
+    this.toggleAttribute('empty', !hasContent);
+  }
 }
 
 if (!customElements.get('app-card')) {
-    customElements.define('app-card', AppCard);
+  customElements.define('app-card', AppCard);
 }
