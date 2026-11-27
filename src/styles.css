@@ -7,6 +7,35 @@ body {
     margin: 0;
 }
 
+header.container-fluid {
+    display: grid;
+    grid-template-areas:
+        "heading theme"
+        "description theme";
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: var(--pico-spacing);
+}
+
+header.container-fluid h1 {
+    grid-area: heading;
+}
+
+header.container-fluid p {
+    grid-area: description;
+}
+
+#theme-toggle {
+    grid-area: theme;
+    justify-self: end;
+}
+
+@media (max-width: 575px) {
+    header.container-fluid {
+        display: block;
+    }
+}
+
 .sr-only {
     position: absolute;
     width: 1px;
