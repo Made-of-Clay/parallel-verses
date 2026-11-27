@@ -1,17 +1,11 @@
 {
   "hosting": {
-    "site": "tjsj-REPLACE-ME",
+    "site": "parallel-verses",
     "public": "dist",
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
-    ],
-    "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
-      }
     ]
   }
 }
