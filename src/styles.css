@@ -7,11 +7,6 @@ body {
     margin: 0;
 }
 
-header,
-main {
-    padding-inline: 1rem;
-}
-
 .sr-only {
     position: absolute;
     width: 1px;
@@ -34,7 +29,6 @@ main {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
 }
 
 .search-controls[role="search"] input[type="search"] {
@@ -47,9 +41,7 @@ main {
 }
 
 #share {
-    display: inline-grid;
     place-items: center;
-    padding-inline: 0.75rem;
 }
 
 #status {

@@ -11,6 +11,10 @@ Compare a chapter/verse reference across all 66 books of the Protestant Bible us
 - Share a `?ref=` link and toggle between light and dark themes.
 - The 4.1 MB BSB dataset is fetched, parsed, and indexed in a Web Worker so the UI stays responsive.
 
+## Styling
+
+The app uses the standard, class-based Pico CSS build. Button variant classes such as `secondary`, `contrast`, and `outline` are available; for example, `<button class="secondary outline">Theme</button>`.
+
 ## Local commands
 
 Installation:

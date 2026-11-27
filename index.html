@@ -9,19 +9,17 @@
       content="Compare a verse reference across all 66 books of the Bible (BSB)."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/Made-of-Clay/pico@main/css/pico.fluid.classless.min.css"
-    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
     <link rel="stylesheet" href="/src/styles.css" />
     <title>Parallel Verses</title>
   </head>
   <body>
-    <header>
+    <header class="container-fluid">
       <h1>Parallel Verses</h1>
       <p>Compare a chapter and verse across every book of the Bible.</p>
       <button
         id="theme-toggle"
+        class="secondary outline"
         type="button"
         aria-label="Toggle light and dark theme"
         title="Toggle light and dark theme"
@@ -30,7 +28,7 @@
       </button>
     </header>
 
-    <main>
+    <main class="container-fluid">
       <form id="search-form">
         <label for="reference">Verse reference</label>
         <div class="search-controls" role="search" aria-label="Verse reference search">
@@ -44,7 +42,13 @@
             autofocus
           />
           <button type="submit">Search</button>
-          <button id="share" type="button" title="Share" aria-label="Share this reference">
+          <button
+            id="share"
+            class="outline"
+            type="button"
+            title="Share"
+            aria-label="Share this reference"
+          >
             <svg
               aria-hidden="true"
               width="18"
