@@ -1,6 +1,6 @@
 # Parallel Verses
 
-Compare a chapter/verse reference across all 66 books of the Protestant Bible using the Berean Standard Bible (BSB).
+Compare a chapter/verse reference across all 66 books of the Protestant Bible using the Berean Standard Bible (BSB)!
 
 ## Features
 
