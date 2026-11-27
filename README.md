@@ -60,4 +60,4 @@ UI inspection (dev-only aid, not tests): with `pnpm dev` running, `pnpm inspect`
 
 The app is a static Vite build with no TypeScript or runtime dependencies. Firebase Hosting serves `dist/` with an SPA rewrite to `/index.html`.
 
-Before deploying, replace the `tjsj-REPLACE-ME` site placeholder in `firebase.json` and the matching `target` in `.github/workflows/deploy.yml`. The GitHub Action installs dependencies with pnpm, runs lint/format checks, builds with Vite, and deploys via `FirebaseExtended/action-hosting-deploy`. Keep the `FIREBASE_SERVICE_ACCOUNT_PLAYGROUND_47769` secret and `projectId` in sync with your Firebase project.
+The Hosting site is `parallel-verses` in both `firebase.json` and the `target` in `.github/workflows/deploy.yml`. The GitHub Action installs dependencies with pnpm, runs lint/format checks, builds with Vite, and deploys via `FirebaseExtended/action-hosting-deploy`. Keep the `FIREBASE_SERVICE_ACCOUNT_PLAYGROUND_47769` secret and `projectId` in sync with your Firebase project.

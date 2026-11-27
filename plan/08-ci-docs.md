@@ -18,7 +18,7 @@ Align deployment/docs/config with the Vite JS static app while keeping Firebase 
 ## Tasks
 
 1. Update GitHub Action for Vite JS build: install pnpm/node, `pnpm install`, optional lint/format check, `pnpm run build`, deploy `dist` via Firebase action. Keep existing secrets/project wiring.
-2. Keep Firebase `public` as `dist`; leave `site`/target `tjsj-REPLACE-ME` placeholders until Firebase setup.
+2. Keep Firebase `public` as `dist`; set `site`/target to `parallel-verses`.
 3. Rewrite `README.md` for Parallel Verses: purpose, local dev/build/preview/lint/fmt commands, deployment notes, ASV data note.
 4. Confirm lint/format configs ignore generated/build artifacts appropriately (`dist`, etc.) without ignoring source.
 5. Do not add test tooling.

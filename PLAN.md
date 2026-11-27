@@ -106,7 +106,7 @@ All components are browser-standard custom elements using shadow DOM. No Lit, no
 - Pico classless from `Made-of-Clay/pico`, pinned to `main`. Preferred include: jsDelivr GitHub CDN branch-pinned classless CSS (confirm exact path before implementation).
 - Keep custom CSS minimal; components expose `:host` vars/`::part` hooks.
 - Vite kept for minimal build to `dist`; no TS. Scripts target: `dev`, `build`, `preview`, `lint`, `fmt`/`fmt:check`, `inspect` (agent UI inspection).
-- GitHub Action: install pnpm/node, install deps, lint/format check as desired, `pnpm run build`, deploy `dist` via Firebase action. `firebase.json` public remains `dist`; Firebase `site`/deploy target remain `tjsj-REPLACE-ME`.
+- GitHub Action: install pnpm/node, install deps, lint/format check as desired, `pnpm run build`, deploy `dist` via Firebase action. `firebase.json` public remains `dist`; Firebase `site`/deploy target are `parallel-verses`.
 
 ## Accessibility checklist
 
